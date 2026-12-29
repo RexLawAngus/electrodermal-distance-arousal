@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-23",
+  "workflow": "Extracted supplementary package; regenerate from included derived tables",
+  "commands": [
+    {
+      "command": "python code/reproduce_results.py",
+      "exit_code": 0,
+      "result": "rebuilt data/main.csv and passed internal consistency assertions"
+    },
+    {
+      "command": "python code/reproduce_figures.py",
+      "exit_code": 0,
+      "result": "produced Fig1, Fig2, FigS1, FigS2 and FigS3 as PNG/PDF/SVG"
+    },
+    {
+      "command": "python code/validate_reproduction.py",
+      "exit_code": 0,
+      "result": "OK: main.csv and all five PNGs match reference outputs; 15 figure files are present and readable."
+    }
+  ],
+  "environment": {
+    "Python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.6",
+    "Pillow": "12.0.0"
+  },
+  "checks": {
+    "rebuilt_main_csv_byte_identical_to_reference": true,
+    "all_five_regenerated_pngs_byte_identical_to_reference": true,
+    "figures_regenerated": 5,
+    "figure_formats_per_regenerated_figure": [
+      "PNG",
+      "PDF",
+      "SVG"
+    ],
+    "raw_pipeline_re_executed_from_raw_data_in_this_validation": false
+  }
+}
